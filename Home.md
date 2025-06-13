@@ -34,3 +34,33 @@ CREATE TABLE IF NOT EXISTS public.varasto
     CONSTRAINT varasto_pk PRIMARY KEY (nimi)
 );
 ```
+## Varastotapahtuma
+
+```sql
+-- Table: public.varastotapahtuma
+
+-- DROP TABLE IF EXISTS public.varastotapahtuma;
+
+CREATE TABLE IF NOT EXISTS public.varastotapahtuma
+(
+    tapahtuma_id integer NOT NULL DEFAULT nextval('varastotapahtuma_tapahtuma_id_seq'::regclass),
+    aikaleima timestamp without time zone NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    tuotekoodi character varying(50) NOT NULL,
+    maara real NOT NULL,
+    mista character varying(50) NOT NULL,
+    mihin character varying(50) NOT NULL,
+    CONSTRAINT varastotapahtuma_pk PRIMARY KEY (tapahtuma_id),
+    CONSTRAINT nimike_varastotapahtuma_fk FOREIGN KEY (tuotekoodi)
+        REFERENCES public.nimike (tuotekoodi) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT varasto_varastotapahtuma_fk FOREIGN KEY (mista)
+        REFERENCES public.varasto (nimi) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION,
+    CONSTRAINT varasto_varastotapahtuma_fk1 FOREIGN KEY (mihin)
+        REFERENCES public.varasto (nimi) MATCH SIMPLE
+        ON UPDATE NO ACTION
+        ON DELETE NO ACTION
+);
+```
