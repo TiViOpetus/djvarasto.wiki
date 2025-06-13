@@ -64,3 +64,26 @@ CREATE TABLE IF NOT EXISTS public.varastotapahtuma
         ON DELETE NO ACTION
 );
 ```
+
+Esimerkin varastotapahtumat:
+
+![image](https://github.com/user-attachments/assets/ffc0ce97-48a8-40db-bc9e-89d125e1d5aa)
+
+Tavaravarastossa pitäisi esimerkin tapauksessa olla tuotetta T1 50 yksikköä ja tuotetta T2 200 yksikköä.
+
+Varastossa olevien tuotteiden määrät saa selvitettyä kyselyillä, joista voi tehdä näkymät.
+
+## Kysely Tavaravarastoon saapuneista tuotteista
+```sql
+SELECT tuotekoodi, sum(maara)
+FROM public.varastotapahtuma
+WHERE mihin = 'Tavaravarasto'
+GROUP BY tuotekoodi;
+```
+## Kysely Tavaravarastosta lähteneistä tuotteista
+```sql
+SELECT tuotekoodi, sum(maara)
+FROM public.varastotapahtuma
+WHERE mista = 'Tavaravarasto'
+GROUP BY tuotekoodi;
+```
