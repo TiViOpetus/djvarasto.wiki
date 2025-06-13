@@ -93,7 +93,7 @@ GROUP BY tuotekoodi;
 
 ![image](https://github.com/user-attachments/assets/0fc4bce3-b2c5-472f-956c-f33b0351017f)
 
-Kun edelliset kysely tallennetaan näkymäksi, voidaan tehdä kysely, jolla selvitetään varastosaldot:
+Kun edelliset kyselyt tallennetaan näkymäksi `saapunut_tavara` ja ´lahtenyt_tavara`, voidaan tehdä kysely, jolla selvitetään varastosaldot:
 
 ```sql
 -- Valitaan ne rivit näkymistä, joissa tuotetta on sekä saapunut että otettu
