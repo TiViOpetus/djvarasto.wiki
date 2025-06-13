@@ -75,15 +75,17 @@ Varastossa olevien tuotteiden määrät saa selvitettyä kyselyillä, joista voi
 
 ## Kysely Tavaravarastoon saapuneista tuotteista
 ```sql
-SELECT tuotekoodi, sum(maara)
+SELECT tuotekoodi, sum(maara) AS saapunut
 FROM public.varastotapahtuma
 WHERE mihin = 'Tavaravarasto'
 GROUP BY tuotekoodi;
 ```
 ## Kysely Tavaravarastosta lähteneistä tuotteista
 ```sql
-SELECT tuotekoodi, sum(maara)
+SELECT tuotekoodi, sum(maara) AS otettu
 FROM public.varastotapahtuma
 WHERE mista = 'Tavaravarasto'
 GROUP BY tuotekoodi;
 ```
+Kun edelliset kysely tallennetaan näkymäksi, voidaan tehdä kysely, jolla selvitetään varastosaldot:
+
