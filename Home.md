@@ -80,6 +80,9 @@ FROM public.varastotapahtuma
 WHERE mihin = 'Tavaravarasto'
 GROUP BY tuotekoodi;
 ```
+![image](https://github.com/user-attachments/assets/f697e65e-dea3-49f1-90b1-d87325a16d29)
+
+
 ## Kysely Tavaravarastosta lähteneistä tuotteista
 ```sql
 SELECT tuotekoodi, sum(maara) AS otettu
@@ -87,5 +90,22 @@ FROM public.varastotapahtuma
 WHERE mista = 'Tavaravarasto'
 GROUP BY tuotekoodi;
 ```
+
+![image](https://github.com/user-attachments/assets/0fc4bce3-b2c5-472f-956c-f33b0351017f)
+
 Kun edelliset kysely tallennetaan näkymäksi, voidaan tehdä kysely, jolla selvitetään varastosaldot:
 
+```sql
+SELECT saapunut_tavara.tuotekoodi, saapunut - otettu AS saldo
+FROM public.saapunut_tavara INNER JOIN public.lahtenyt_tavara 
+	ON public.saapunut_tavara.tuotekoodi = public.lahtenyt_tavara.tuotekoodi
+WHERE otettu IS NOT NULL
+UNION
+SELECT saapunut_tavara.tuotekoodi, saapunut AS saldo
+FROM public.saapunut_tavara LEFT OUTER JOIN public.lahtenyt_tavara 
+	ON public.saapunut_tavara.tuotekoodi = public.lahtenyt_tavara.tuotekoodi
+WHERE otettu IS NULL
+```
+![image](https://github.com/user-attachments/assets/329acda2-550a-4e98-ba3e-3a30c60d8b16)
+
+Varastosaldot pitää laskea joukko-opillisella unionilla, koska ne tuotteet, joita ei ole otettu varastosta otettu-sarakkeen arvo on NULL, jolla ei voi laskea.
