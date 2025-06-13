@@ -93,6 +93,8 @@ GROUP BY tuotekoodi;
 
 ![image](https://github.com/user-attachments/assets/0fc4bce3-b2c5-472f-956c-f33b0351017f)
 
+## Varast0saldokysely
+
 Kun edelliset kyselyt tallennetaan näkymäksi `saapunut_tavara` ja `lahtenyt_tavara`, voidaan tehdä kysely, jolla selvitetään varastosaldot:
 
 ```sql
@@ -110,4 +112,4 @@ WHERE otettu IS NULL
 ```
 ![image](https://github.com/user-attachments/assets/329acda2-550a-4e98-ba3e-3a30c60d8b16)
 
-Varastosaldot pitää laskea joukko-opillisella unionilla, koska ne tuotteet, joita ei ole otettu varastosta, otettu-sarakkeen arvo on NULL, jolla ei voi laskea. Jos yrittää laskea saadaan 200 - NULL = NULL.
+Varastosaldot pitää laskea joukko-opillisella unionilla, koska ne tuotteet, joita ei ole otettu varastosta, otettu-sarakkeen arvo on NULL, jolla ei voi laskea. Jos yrittää laskea, saadaan 200 - NULL = NULL.
