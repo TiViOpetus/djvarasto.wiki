@@ -110,4 +110,4 @@ WHERE otettu IS NULL
 ```
 ![image](https://github.com/user-attachments/assets/329acda2-550a-4e98-ba3e-3a30c60d8b16)
 
-Varastosaldot pitää laskea joukko-opillisella unionilla, koska ne tuotteet, joita ei ole otettu varastosta otettu-sarakkeen arvo on NULL, jolla ei voi laskea.
+Varastosaldot pitää laskea joukko-opillisella unionilla, koska ne tuotteet, joita ei ole otettu varastosta, otettu-sarakkeen arvo on NULL, jolla ei voi laskea. Jos yrittää laskea saadaan 200 - NULL = NULL.
