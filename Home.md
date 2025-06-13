@@ -1,6 +1,6 @@
 # Esimerkkitietokannan taulujen luontiskriptit
 
-Käsitmalli on seuraava: 
+Käsitemalli on seuraava: 
 
 ![image](https://github.com/user-attachments/assets/9b20b622-7be6-4fca-999c-863173b74d07)
 
@@ -96,10 +96,12 @@ GROUP BY tuotekoodi;
 Kun edelliset kysely tallennetaan näkymäksi, voidaan tehdä kysely, jolla selvitetään varastosaldot:
 
 ```sql
+-- Valitaan ne rivit näkymistä, joissa tuotetta on sekä saapunut että otettu
 SELECT saapunut_tavara.tuotekoodi, saapunut - otettu AS saldo
 FROM public.saapunut_tavara INNER JOIN public.lahtenyt_tavara 
 	ON public.saapunut_tavara.tuotekoodi = public.lahtenyt_tavara.tuotekoodi
-WHERE otettu IS NOT NULL
+
+-- Yhdistetään niihin riveihin, joiden tuotteita on vain saapunut
 UNION
 SELECT saapunut_tavara.tuotekoodi, saapunut AS saldo
 FROM public.saapunut_tavara LEFT OUTER JOIN public.lahtenyt_tavara 
